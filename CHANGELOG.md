@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-10
+
 ### Fixed
 
 - Release binaries now report their tag from `gotocli --version` instead of `dev`.
@@ -34,5 +36,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removing an unknown bookmark now reports an error and exits with status 1 without rewriting or creating the store.
 - README install steps name the real release assets (`gotocli-mac-arm`, `gotocli-mac-intel`, `gotocli-linux`, `gotocli.exe`).
 
-[Unreleased]: https://github.com/CharlesChinedum/goto-cli/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/CharlesChinedum/goto-cli/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/CharlesChinedum/goto-cli/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/CharlesChinedum/goto-cli/compare/v1.1.0...v1.2.0
