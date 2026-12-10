@@ -56,6 +56,28 @@ function goto() {
 }
 ```
 
+### fish — save as `~/.config/fish/functions/goto.fish`
+
+fish loads the function automatically from that file. It runs `gotocli` from your `PATH`; if you installed it somewhere else, set `GOTOCLI_BIN` to its full path (for example `set -Ux GOTOCLI_BIN ~/.local/bin/gotocli`).
+
+```fish
+function goto
+    set -l bin gotocli
+    set -q GOTOCLI_BIN; and set bin $GOTOCLI_BIN
+
+    if test "$argv[1]" = jump
+        set -l target ($bin goto jump $argv[2] 2>/dev/null)
+        if test -z "$target"
+            echo "No directory found for '$argv[2]'"
+        else
+            cd $target
+        end
+    else
+        $bin goto $argv
+    end
+end
+```
+
 ### Windows — add to PowerShell `$PROFILE`
 
 ```powershell
