@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- fish shell wrapper in the README, so fish users can `goto jump`.
+
 ## [1.2.1] - 2026-12-10
 
 ### Fixed
