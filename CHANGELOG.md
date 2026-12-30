@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - fish shell wrapper in the README, so fish users can `goto jump`.
 
+### Fixed
+
+- Bash/zsh and PowerShell wrappers now forward the original arguments so `add` and `edit` save complete paths without adding a trailing space.
+
 ## [1.2.1] - 2026-12-10
 
 ### Fixed
