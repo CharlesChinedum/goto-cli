@@ -34,10 +34,8 @@ Move `gotocli.exe` to `C:\Program Files\gotocli\`
 
 ```bash
 function goto() {
-    local command=$1
-    local name=$2
-    local path=$3
-    local extra=$4
+    local command=${1-}
+    local name=${2-}
 
     if [ "$command" = "jump" ]; then
         TARGET=$(/usr/local/bin/gotocli goto jump "$name" 2>/dev/null)
@@ -46,12 +44,8 @@ function goto() {
         else
             cd "$TARGET"
         fi
-    elif [ "$command" = "edit" ]; then
-        /usr/local/bin/gotocli goto edit "$name" "$path"
-    elif [ "$command" = "rename" ]; then
-        /usr/local/bin/gotocli goto rename "$name" "$path"
     else
-        /usr/local/bin/gotocli goto "$command" "$name" "$path" "$extra"
+        /usr/local/bin/gotocli goto "$@"
     fi
 }
 ```
@@ -82,21 +76,16 @@ end
 
 ```powershell
 function goto {
-    param($command, $name, $path, $extra)
-
-    if ($command -eq "jump") {
+    if ($args[0] -eq "jump") {
+        $name = $args[1]
         $TARGET = & "C:\Program Files\gotocli\gotocli.exe" goto jump $name 2>$null
         if (-not $TARGET) {
             Write-Host "No directory found for '$name'"
         } else {
-            Set-Location $TARGET
+            Set-Location -LiteralPath $TARGET
         }
-    } elseif ($command -eq "edit") {
-        & "C:\Program Files\gotocli\gotocli.exe" goto edit $name $path
-    } elseif ($command -eq "rename") {
-        & "C:\Program Files\gotocli\gotocli.exe" goto rename $name $path
     } else {
-        & "C:\Program Files\gotocli\gotocli.exe" goto $command $name $path $extra
+        & "C:\Program Files\gotocli\gotocli.exe" goto @args
     }
 }
 ```
